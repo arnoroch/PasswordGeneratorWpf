@@ -9,7 +9,7 @@ Application WPF .NET 10 hors ligne permettant de générer des mots de passe cry
 - Exclusion des caractères similaires `0`, `O`, `I`, `1` et `l`.
 - Longueur de 6 à 64 caractères (15 par défaut) et quantité de 1 à 20 (5 par défaut).
 - Au moins un caractère de chaque catégorie active, puis mélange de Fisher-Yates.
-- Copie individuelle, copie groupée et effacement des résultats.
+- Copie d’un mot de passe en cliquant dessus et effacement des résultats.
 - Fonctionnement 100 % hors ligne, sans stockage persistant des mots de passe.
 
 ## Prérequis

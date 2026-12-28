@@ -71,7 +71,13 @@ public partial class MainWindow : Window
 
     private void CopyPasswordButton_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button button || button.Tag is not string password)
+        if (sender is not Button button)
+        {
+            return;
+        }
+
+        string? password = button.Tag as string ?? button.DataContext as string;
+        if (password is null)
         {
             return;
         }
@@ -90,27 +96,10 @@ public partial class MainWindow : Window
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
         timer.Tick += (_, _) =>
         {
-            button.Content = "Copier";
+            button.Content = password;
             timer.Stop();
         };
         timer.Start();
-    }
-
-    private void CopyAllButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_passwords.Count == 0)
-        {
-            return;
-        }
-
-        try
-        {
-            Clipboard.SetText(string.Join(Environment.NewLine, _passwords));
-        }
-        catch (System.Runtime.InteropServices.ExternalException)
-        {
-            ShowError("Le presse-papiers Windows est momentanément indisponible. Réessayez.");
-        }
     }
 
     private void ClearButton_Click(object sender, RoutedEventArgs e)
@@ -125,7 +114,6 @@ public partial class MainWindow : Window
         bool hasPasswords = _passwords.Count > 0;
         EmptyResultsText.Visibility = hasPasswords ? Visibility.Collapsed : Visibility.Visible;
         ResultsScrollViewer.Visibility = hasPasswords ? Visibility.Visible : Visibility.Collapsed;
-        CopyAllButton.IsEnabled = hasPasswords;
         ClearButton.IsEnabled = hasPasswords;
     }
 
